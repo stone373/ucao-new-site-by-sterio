@@ -636,7 +636,8 @@ window.addEventListener('hashchange',setView);setView();
  const menu=document.querySelector('#menu'),panel=menu&&menu.querySelector('.ucao-menu-grid');
  if(!menu||!panel||panel.dataset.photoShow==='on')return;
  panel.dataset.photoShow='on';
- const photos=[
+ const gallery=[...document.querySelectorAll('.galerie img,.dedans img')].map(img=>img.currentSrc||img.src).filter(Boolean);
+ const extras=[
   'https://www.ucaobenin.org/medias/images/img_6995889e326b93.62581135.jpg',
   'https://ucaobenin.org/medias/images/688a54d41d057_gala3.png',
   'https://www.ucaobenin.org/medias/images/img_690c5dde4ca7a6.44619157.jpg',
@@ -644,13 +645,15 @@ window.addEventListener('hashchange',setView);setView();
   'https://www.ohada.com/uploads/actualite/8189/photo1_featured.jpg',
   'https://www.ucaobenin.org/medias/images/68650d9059268_dfdd21_380d8c16514a46d9a70437eab6c90234~mv2.webp'
  ];
+ const photos=[...new Set([...gallery,...extras])];
+ if(!photos.length)return;
  const layers=[0,1].map(()=>{const el=document.createElement('div');el.className='ucao-menu-photo';el.setAttribute('aria-hidden','true');panel.prepend(el);return el});
- let index=0,front=0,timer=null;
- const setPhoto=(n)=>{const next=1-front;layers[next].style.backgroundImage='url("'+photos[n]+'")';layers[next].classList.add('active');layers[front].classList.remove('active');front=next;index=n};
+ let index=-1,front=0,timer=null;
+ const setPhoto=n=>{const next=1-front;layers[next].style.backgroundImage='url('+JSON.stringify(photos[n])+')';layers[next].classList.add('active');layers[front].classList.remove('active');front=next;index=n};
  photos.forEach(src=>{const im=new Image();im.src=src});
  setPhoto(0);
- const start=()=>{if(timer||document.hidden)return;timer=setInterval(()=>{if(!menu.open||document.hidden){stop();return}setPhoto((index+1)%photos.length)},4200)};
  const stop=()=>{if(timer){clearInterval(timer);timer=null}};
+ const start=()=>{if(timer||document.hidden||photos.length<2)return;timer=setInterval(()=>setPhoto((index+1)%photos.length),3800)};
  menu.addEventListener('toggle',()=>{if(menu.open)start();else stop()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(menu.open)start()});
  if(menu.open)start();
