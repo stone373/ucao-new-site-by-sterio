@@ -389,5 +389,73 @@ body.ucao-page-leaving #site,body.ucao-page-leaving main{opacity:.82;transform:t
 })();
 </script>
 <!-- /UCAO-PREMIUM-MOTION-V1 -->
+
+<!-- UCAO-MOTION-ALL-V2 -->
+<style id="ucao-motion-all-v2">
+:root{--m-gold:#d7ad55;--m-ease:cubic-bezier(.2,.75,.25,1);--m-fast:220ms;--m-mid:520ms;--m-slow:760ms}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+#ucao-progress{position:fixed;z-index:99999;left:0;top:0;width:100%;height:4px;pointer-events:none;background:transparent}
+#ucao-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#b88b35,#f5d98b,#b88b35);box-shadow:0 0 12px #d7ad5588;transform-origin:left}
+#ucao-glow{position:fixed;z-index:0;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),#d7ad5515,transparent 65%)}
+@media(hover:hover) and (pointer:fine){#ucao-glow{opacity:1}}
+[data-m2]{opacity:0;transform:translate3d(0,36px,0) scale(.985);filter:blur(3px);transition:opacity var(--m-slow) var(--m-ease),transform var(--m-slow) var(--m-ease),filter var(--m-slow) var(--m-ease);transition-delay:var(--m-delay,0ms);will-change:opacity,transform}
+[data-m2].m2-in{opacity:1;transform:translate3d(0,0,0) scale(1);filter:none}
+.scene[data-m2],.hero[data-m2]{transform:translate3d(0,24px,0) scale(.99)}
+.scene[data-m2].m2-in,.hero[data-m2].m2-in{transform:none}
+.m2-card{transform-style:preserve-3d;transition:transform .35s var(--m-ease),box-shadow .35s var(--m-ease),border-color .35s}
+.m2-card:hover{box-shadow:0 18px 42px #0002}
+.m2-card:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;background:radial-gradient(360px circle at var(--card-x,50%) var(--card-y,50%),#fff2,transparent 65%);transition:opacity .3s}
+.m2-card:hover:after{opacity:1}
+a,button,[role=button],input,select,textarea{transition-property:color,background-color,border-color,box-shadow,transform,filter;transition-duration:.22s;transition-timing-function:var(--m-ease)}
+a:not(.brand):not([target="_blank"]){text-decoration-thickness:1px;text-underline-offset:4px}
+.btn,button,.card{ -webkit-tap-highlight-color:transparent}
+.btn:hover,button:hover{filter:brightness(1.08)}
+.btn:active,button:active{transform:scale(.965)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--m-gold)!important;outline-offset:4px!important;box-shadow:0 0 0 5px #d7ad5522}
+input,select,textarea{transition:box-shadow .25s,border-color .25s,background .25s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px #d7ad5528!important}
+img,video{transition:filter .5s var(--m-ease)}
+@media(hover:hover) and (pointer:fine){.m2-media img:hover{filter:saturate(1.12) contrast(1.03)}}
+.porte,.bauble,.cadeau{transition:transform .35s var(--m-ease),filter .35s,box-shadow .35s}
+.porte:hover,.bauble:hover,.cadeau:hover{transform:translateY(-5px) scale(1.025);filter:brightness(1.12);box-shadow:0 14px 30px #0003}
+#ucao-top{position:fixed;right:22px;bottom:22px;z-index:9998;width:46px;height:46px;border:1px solid #d7ad5588;border-radius:50%;background:#172a24;color:#fff;font-size:20px;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(12px);transition:all .3s;box-shadow:0 8px 24px #0003}
+#ucao-top.show{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:700px){[data-m2]{transform:translateY(22px);filter:none}#ucao-glow{display:none}#ucao-top{right:14px;bottom:14px;width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}[data-m2]{opacity:1;transform:none;filter:none;transition:none}}
+</style>
+<script id="ucao-motion-all-v2-script">
+(()=>{
+ const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(document.getElementById('ucao-progress'))return;
+ const progress=document.createElement('div');progress.id='ucao-progress';progress.innerHTML='<i></i>';document.body.append(progress);
+ const glow=document.createElement('div');glow.id='ucao-glow';document.body.append(glow);
+ const top=document.createElement('button');top.id='ucao-top';top.type='button';top.setAttribute('aria-label','Retour en haut');top.textContent='↑';document.body.append(top);
+ top.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+ const update=()=>{const max=root.scrollHeight-innerHeight,p=max>0?scrollY/max*100:0;progress.firstElementChild.style.width=p+'%';top.classList.toggle('show',scrollY>480)};
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update,{passive:true});update();
+ // Reveal every meaningful section and content group, with staggered children.
+ const selectors='main>section,main>.bk,main>div,main article,main .card,main .porte,main .bauble,main .cadeau,main .duo>*,main .grid>*,main .cards>*,main .ecole-carte,main .cycle,main .album,main .scene';
+ const items=[...document.querySelectorAll(selectors)].filter(el=>!el.closest('[hidden]')&&!el.hasAttribute('data-no-motion'));
+ items.forEach((el,i)=>{if(el.closest('.scene')&&el.matches('img'))return;el.setAttribute('data-m2','');el.style.setProperty('--m-delay',(i%5)*65+'ms')});
+ const reveal=els=>{if(reduce||!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('m2-in'));return}const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add('m2-in');io.unobserve(x.target)}}),{threshold:.06,rootMargin:'0px 0px -30px 0px'});els.forEach(e=>io.observe(e))};
+ reveal(items);
+ // Cards and image tiles respond to pointer without moving text-heavy page sections.
+ if(fine&&!reduce){
+  document.querySelectorAll('main .card,main .porte,main .bauble,main .cadeau').forEach(el=>{
+   el.classList.add('m2-card');
+   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--card-x',x*100+'%');el.style.setProperty('--card-y',y*100+'%');if(el.matches('.card'))el.style.transform='perspective(800px) rotateX('+((.5-y)*3)+'deg) rotateY('+((x-.5)*4)+'deg) translateY(-3px)'},{passive:true});
+   el.addEventListener('pointerleave',()=>{el.style.transform='';el.style.removeProperty('--card-x');el.style.removeProperty('--card-y')},{passive:true});
+  });
+  addEventListener('pointermove',e=>{glow.style.setProperty('--mx',e.clientX+'px');glow.style.setProperty('--my',e.clientY+'px')},{passive:true});
+ }
+ // Media staging and lazy loading for external assets; embedded images are left untouched.
+ document.querySelectorAll('main img,main video').forEach(el=>{if(!el.closest('.scene')&&!el.closest('a')&&el.parentElement)el.parentElement.classList.add('m2-media');if(el.tagName==='IMG'&&!el.hasAttribute('loading')&&!el.closest('.scene'))el.loading='lazy';if(el.tagName==='IMG'&&!el.hasAttribute('decoding'))el.decoding='async'});
+ // Section navigation highlight follows the visible section.
+ const sections=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('a[href^="#"]')];
+ if('IntersectionObserver'in window){const navio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','location');else if(a.getAttribute('aria-current')==='location')a.removeAttribute('aria-current')})}}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>navio.observe(s))}
+ // Keep native anchor navigation, forms, buttons, search and history behavior intact.
+})();
+</script>
+<!-- /UCAO-MOTION-ALL-V2 -->
 </body>
 </html>
